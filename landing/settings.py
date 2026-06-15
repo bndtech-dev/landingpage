@@ -78,11 +78,11 @@ if os.environ.get('DB_ENGINE') == 'mysql':
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.mysql',
-            'NAME': os.environ.get('DB_NAME', 'landingpage_db'),
+            'NAME': os.environ.get('DB_NAME', 'devcore_db'),
             'USER': os.environ.get('DB_USER', 'root'),
-            'PASSWORD': os.environ.get('D4ffa123', ''),
-            'HOST': os.environ.get('DB_HOST', '127.0.0.1'),
-            'PORT': os.environ.get('DB_PORT', '3306'),
+            'PASSWORD': os.environ.get('HazanaRoot1231', ''),
+            'HOST': os.environ.get('DB_HOST', '192.168.1.6'),
+            'PORT': os.environ.get('DB_PORT', '3307'),
             'OPTIONS': {
                 'charset': 'utf8mb4',
             },
