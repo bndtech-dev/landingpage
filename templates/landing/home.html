@@ -1,0 +1,260 @@
+{% load static %}
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.meta_title|default:"GrowLeaf Digital - Landing Page Modern untuk Bisnis Hijau" }}</title>
+  <meta name="description" content="{{ site.meta_description|default:'Landing page modern, responsive, dan SEO friendly untuk membantu bisnis meningkatkan kepercayaan, konversi, dan pertumbuhan online.' }}">
+  <meta name="keywords" content="{{ site.meta_keywords|default:'landing page modern, landing page responsive, SEO friendly, desain hijau, digital marketing' }}">
+  <meta name="author" content="{{ site.site_name|default:'GrowLeaf Digital' }}">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="{{ site.og_title|default:'GrowLeaf Digital - Tumbuhkan Bisnis Lebih Cepat' }}">
+  <meta property="og:description" content="{{ site.og_description|default:'Solusi landing page modern dengan desain hijau gradasi, cepat, responsive, dan siap SEO.' }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ request.build_absolute_uri }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="{{ request.build_absolute_uri }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'landing/css/style.css' %}">
+  <script src="{% static 'landing/js/animations.js' %}" defer></script>
+  {% if meta_pixels %}
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    {% for pixel in meta_pixels %}
+    fbq('init', '{{ pixel.pixel_id|escapejs }}');
+    {% endfor %}
+    fbq('track', 'PageView');
+  </script>
+  <!-- End Meta Pixel Code -->
+  {% endif %}
+</head>
+<body>
+  {% if meta_pixels %}
+  <noscript>
+    {% for pixel in meta_pixels %}
+    <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id={{ pixel.pixel_id|urlencode }}&ev=PageView&noscript=1" alt="">
+    {% endfor %}
+  </noscript>
+  {% endif %}
+  <header class="site-header" aria-label="Navigasi utama">
+    <nav class="nav">
+      <a class="brand" href="#hero" aria-label="{{ site.site_name|default:'GrowLeaf Digital' }}">
+        {% if site.logo %}
+        <img class="brand-logo" src="{{ site.logo.url }}" alt="{{ site.site_name|default:'GrowLeaf Digital' }} logo">
+        {% else %}
+        <span class="brand-mark" aria-hidden="true">{{ site.brand_short_name|default:'GrowLeaf'|first }}</span>
+        {% endif %}
+        <span>{{ site.brand_short_name|default:"GrowLeaf" }}</span>
+      </a>
+      <div class="nav-links" aria-label="Menu">
+        <a href="#fitur">Fitur</a>
+        <a href="#solusi">Solusi</a>
+        <a href="#testimoni">Testimoni</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <a class="nav-cta" href="#kontak">Konsultasi</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-content">
+        <p class="eyebrow">{{ site.hero_eyebrow|default:"Landing page modern dan siap konversi" }}</p>
+        <h1>{{ site.hero_title|default:"Tumbuhkan bisnis Anda dengan halaman yang cepat, elegan, dan SEO friendly." }}</h1>
+        <p class="hero-copy">{{ site.hero_description|default:"GrowLeaf membantu brand tampil profesional sejak kunjungan pertama melalui desain responsive, pesan yang jelas, dan struktur halaman yang mudah ditemukan mesin pencari." }}</p>
+        <div class="hero-actions" aria-label="Aksi utama">
+          <a class="button button-primary" href="{{ site.primary_button_url|default:'#kontak' }}">{{ site.primary_button_text|default:"Mulai Sekarang" }}</a>
+          <a class="button button-secondary" href="{{ site.secondary_button_url|default:'#fitur' }}">{{ site.secondary_button_text|default:"Lihat Fitur" }}</a>
+        </div>
+        <dl class="hero-stats" aria-label="Statistik performa">
+          {% for stat in hero_stats %}
+          <div>
+            <dt>{{ stat.value }}</dt>
+            <dd>{{ stat.label }}</dd>
+          </div>
+          {% empty %}
+          <div>
+            <dt>98%</dt>
+            <dd>Skor kepuasan</dd>
+          </div>
+          <div>
+            <dt>2.4x</dt>
+            <dd>Potensi konversi</dd>
+          </div>
+          <div>
+            <dt>24/7</dt>
+            <dd>Online presence</dd>
+          </div>
+          {% endfor %}
+        </dl>
+      </div>
+      <div class="hero-visual" aria-label="Preview dashboard pertumbuhan">
+        <div class="dashboard-card">
+          <div class="card-top">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="growth-ring">
+            <span>{{ site.dashboard_percentage|default:"+37%" }}</span>
+          </div>
+          <div class="metric-list">
+            <div><strong>Traffic Organik</strong><span>Naik stabil</span></div>
+            <div><strong>Lead Baru</strong><span>Siap follow up</span></div>
+            <div><strong>Kecepatan</strong><span>Optimal mobile</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-band" aria-label="Keunggulan singkat">
+      {% for badge in trust_badges %}
+      <span>{{ badge.label }}</span>
+      {% empty %}
+      <span>Mobile-first</span>
+      <span>SEO-ready</span>
+      <span>Fast loading</span>
+      <span>Clean copywriting</span>
+      {% endfor %}
+    </section>
+
+    <section class="section" id="fitur">
+      <div class="section-heading">
+        <p class="eyebrow">{{ site.feature_eyebrow|default:"Fitur utama" }}</p>
+        <h2>{{ site.feature_title|default:"Dibangun untuk membuat pengunjung yakin lebih cepat." }}</h2>
+      </div>
+      <div class="feature-grid">
+        {% for feature in features %}
+        <article class="feature-card">
+          <span class="feature-icon">{{ feature.icon_label }}</span>
+          <h3>{{ feature.title }}</h3>
+          <p>{{ feature.description }}</p>
+        </article>
+        {% empty %}
+        <article class="feature-card">
+          <span class="feature-icon">01</span>
+          <h3>Struktur SEO rapi</h3>
+          <p>Heading semantik, meta tag, canonical URL, dan konten yang mudah dipahami oleh pengguna maupun mesin pencari.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon">02</span>
+          <h3>Desain responsive</h3>
+          <p>Tampilan menyesuaikan desktop, tablet, dan ponsel tanpa kehilangan ritme visual atau kejelasan CTA.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon">03</span>
+          <h3>Konversi terarah</h3>
+          <p>Setiap section membantu pengunjung memahami nilai, melihat bukti, lalu mengambil tindakan berikutnya.</p>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="split-section" id="solusi">
+      <div>
+        <p class="eyebrow">{{ site.solution_eyebrow|default:"Solusi bisnis" }}</p>
+        <h2>{{ site.solution_title|default:"Satu halaman yang terasa premium, fokus, dan mudah dipercaya." }}</h2>
+        <p>{{ site.solution_description|default:"Gunakan landing page ini untuk produk digital, layanan profesional, kampanye promosi, atau profil bisnis yang perlu tampil kuat di pencarian dan perangkat mobile." }}</p>
+      </div>
+      <div class="solution-panel">
+        {% for item in solution_items %}
+        <div class="solution-item">
+          <span></span>
+          <p>{{ item.description }}</p>
+        </div>
+        {% empty %}
+        <div class="solution-item">
+          <span></span>
+          <p>Copy ringkas yang langsung menjawab kebutuhan calon pelanggan.</p>
+        </div>
+        <div class="solution-item">
+          <span></span>
+          <p>Visual hijau gradasi yang segar tanpa mengorbankan keterbacaan.</p>
+        </div>
+        <div class="solution-item">
+          <span></span>
+          <p>CTA konsisten untuk mengarahkan visitor ke kontak atau penawaran.</p>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="section" id="testimoni">
+      <div class="section-heading">
+        <p class="eyebrow">{{ site.testimonial_eyebrow|default:"Testimoni" }}</p>
+        <h2>{{ site.testimonial_title|default:"Dipercaya untuk membuat brand terlihat lebih matang." }}</h2>
+      </div>
+      <div class="testimonial-grid">
+        {% for testimonial in testimonials %}
+        <article class="testimonial-card">
+          <p>"{{ testimonial.quote }}"</p>
+          <strong>{{ testimonial.name }}</strong>
+          <span>{{ testimonial.role }}{% if testimonial.company %}, {{ testimonial.company }}{% endif %}</span>
+        </article>
+        {% empty %}
+        <article class="testimonial-card">
+          <p>"Desainnya bersih, cepat dibuka, dan pesan bisnis kami jadi jauh lebih jelas."</p>
+          <strong>Raka Pratama</strong>
+          <span>Founder, Natura Labs</span>
+        </article>
+        <article class="testimonial-card">
+          <p>"Landing page ini membantu kampanye kami terlihat profesional sejak hari pertama."</p>
+          <strong>Maya Andini</strong>
+          <span>Marketing Lead, GreenSpace</span>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="faq-section" id="faq">
+      <div class="section-heading">
+        <p class="eyebrow">{{ site.faq_eyebrow|default:"FAQ" }}</p>
+        <h2>{{ site.faq_title|default:"Pertanyaan yang sering muncul." }}</h2>
+      </div>
+      <div class="faq-list">
+        {% for faq in faqs %}
+        <details>
+          <summary>{{ faq.question }}</summary>
+          <p>{{ faq.answer }}</p>
+        </details>
+        {% empty %}
+        <details>
+          <summary>Apakah landing page ini sudah responsive?</summary>
+          <p>Ya. Layout, tombol, grid, dan spacing sudah disesuaikan untuk layar desktop, tablet, dan mobile.</p>
+        </details>
+        <details>
+          <summary>Apakah sudah SEO friendly?</summary>
+          <p>Ya. Halaman memakai HTML semantik, meta description, Open Graph, canonical URL, dan struktur heading yang rapi.</p>
+        </details>
+        <details>
+          <summary>Bisa disesuaikan untuk brand saya?</summary>
+          <p>Bisa. Nama brand, copywriting, CTA, warna, dan section dapat diganti sesuai kebutuhan bisnis.</p>
+        </details>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="cta-section" id="kontak">
+      <div>
+        <p class="eyebrow">{{ site.cta_eyebrow|default:"Siap bertumbuh?" }}</p>
+        <h2>{{ site.cta_title|default:"Buat impresi pertama yang lebih kuat hari ini." }}</h2>
+      </div>
+      <a class="button button-primary" href="mailto:{{ site.email|default:'hello@growleaf.test' }}">{{ site.cta_button_text|default:"Hubungi Kami" }}</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 {{ site.site_name|default:"GrowLeaf Digital" }}. Semua hak dilindungi.</p>
+    <a href="#hero">Kembali ke atas</a>
+  </footer>
+</body>
+</html>
